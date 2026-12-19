@@ -4,7 +4,7 @@ compatibility_date = "2025-01-01"
 
 [vars]
 # Eu posso trocar o modelo aqui sem mexer no código do Worker.
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-flash-latest"
 
 # A chave NÃO fica neste arquivo.
 # Eu configuro a chave como segredo com:

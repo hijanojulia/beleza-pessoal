@@ -253,7 +253,7 @@ async function callGemini(env, prompt) {
     throw error;
   }
 
-  const model = cleanText(env.GEMINI_MODEL, 100) || "gemini-2.5-flash";
+  const model = cleanText(env.GEMINI_MODEL, 100) || "gemini-flash-latest";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
   let response;
