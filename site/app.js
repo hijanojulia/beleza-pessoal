@@ -276,7 +276,7 @@ function productCard(p,tracked){
     <div class="product-body">
       <p class="product-brand">${esc(p.marca)}</p>
       <h2>${esc(p.nome)}</h2>
-      <div class="rating"><span class="star">★</span><strong>${p.nota.toFixed(1)}</strong><span>(${p.avaliacoes.toLocaleString("pt-BR")} avaliações)</span></div>
+      <div class="rating"><span class="star">★</span><strong>${p.nota.toFixed(1)}</strong>${p.avaliacoes?`<span>(${p.avaliacoes.toLocaleString("pt-BR")} avaliações)</span>`:""}</div>
       <p class="product-desc">${esc(p.descricao)}</p>
       <div class="price-grid">
         <div><p class="lbl">Preço atual</p><p class="val">${formatPrice(p.preco)}</p><p class="sub">🏬 ${esc(p.loja)}</p></div>
