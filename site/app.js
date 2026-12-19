@@ -1,6 +1,9 @@
 /* Lumma - Sua assistente de beleza, versão de teste no navegador.
    Conta, perfil e acompanhamentos ficam só no localStorage deste navegador.
-   Nenhuma senha é enviada ou guardada. Próximo passo: ligar no Databricks. */
+   Nenhuma senha é enviada ou guardada.
+   Quando eu publicar meu backend seguro, coloco a URL dele aqui.
+   Enquanto estiver vazio, Minha rotina e o chat usam a versão local. */
+const LUMMA_API_URL="";
 const produtos=[
 {id:"darrow01",foto:"https://drogariaspacheco.vteximg.com.br/arquivos/ids/2569195-500-500/702773---sabonete-em-barra-facial-darrow-pele-acneica-70g-1.jpg?v=639240540765730000",nome:"Sabonete Darrow Actine antiacne 70g",marca:"Darrow",loja:"Drogarias Pacheco",link:"https://www.drogariaspacheco.com.br/sabonete-em-barra-facial-darrow-pele-acneica-70g/p?idsku=702773&utm_source=facebook&utm_medium=ads",emoji:"🧼",preco:29.59,menor:29.59,anterior:42.99,meses:2,nota:4.7,avaliacoes:932,indicacao:"Acne",vegano:false,categoria:"Skincare",descricao:"Limpeza facial para pele acneica, com ótimo rendimento no dia a dia.",historico:[42.99,36.90,32.90,29.59]},
 {id:"cicaplast01",foto:"https://paguemenos.vteximg.com.br/arquivos/ids/826961/7908615000244---La-Roche-Posay-Cicaplast-Baume-Multirreparador-B5-Plus-40-ml---1.jpg?v=638469859457430000",nome:"Cicaplast Baume B5+ 40ml",marca:"La Roche-Posay",loja:"Pague Menos",link:"https://bula.com.br/pague-menos/p/cicaplast-baume-b5-la-roche-posay-creme-multirreparador-calmante-40ml-7908615000244",emoji:"🫙",preco:78.99,menor:78.99,anterior:84.90,meses:2,nota:4.9,avaliacoes:2103,indicacao:"Ressecamento",vegano:false,categoria:"Skincare",descricao:"Bálsamo reparador calmante para pele sensibilizada e ressecada.",historico:[84.90,82.90,80.90,78.99]},
@@ -97,7 +100,7 @@ function montarMarca(){
 }
 
 /* navegação */
-const TELAS_INTERNAS=["perfil","indicacoes","acompanhamentos","luma"];
+const TELAS_INTERNAS=["perfil","indicacoes","rotina","acompanhamentos","luma"];
 function show(tela){
   if(TELAS_INTERNAS.includes(tela)&&!usuario){tela="entrar";}
   document.getElementById("tela-inicio").hidden=tela!=="inicio";
@@ -109,6 +112,7 @@ function show(tela){
   document.getElementById("user-chip").textContent=usuario?(usuario.nome||usuario.email.split("@")[0]):"Meu espaço";
   if(tela==="perfil")renderPerfil();
   if(tela==="indicacoes")renderIndicacoes();
+  if(tela==="rotina")renderRotina();
   if(tela==="acompanhamentos")renderAcompanhamentos();
   if(tela==="luma")iniciarChat();
   window.scrollTo(0,0);
@@ -364,6 +368,157 @@ function removerAcompanhamento(id){
   renderAcompanhamentos();
 }
 
+
+/* minha rotina */
+function perfilParaLumma(){
+  if(!perfil)return {};
+  return {
+    nome:perfil.nome||"",
+    skinType:perfil.skinType||"",
+    hairType:perfil.hairType||"",
+    concerns:perfil.concerns||[],
+    monthlyBudget:perfil.monthlyBudget||null,
+    lovedBrands:perfil.lovedBrands||[],
+    avoidedBrands:perfil.avoidedBrands||[],
+    veganOnly:Boolean(perfil.veganOnly)
+  };
+}
+function produtoParaLumma(p){
+  return {
+    id:p.id,nome:p.nome,marca:p.marca,loja:p.loja,link:p.link,preco:p.preco,
+    custoPorMes:Number(custoMes(p).toFixed(2)),meses:p.meses,categoria:p.categoria,
+    indicacao:p.indicacao,descricao:p.descricao,nota:p.nota,avaliacoes:p.avaliacoes,vegano:Boolean(p.vegano)
+  };
+}
+function dadosParaLumma(limite){
+  const lista=recomendados().slice(0,limite||24);
+  const ids=new Set(lista.map(p=>p.id));
+  acompanhando.forEach(a=>{
+    const p=produtos.find(x=>x.id===a.id);
+    if(p&&!ids.has(p.id)){lista.push(p);ids.add(p.id);}
+  });
+  return {perfil:perfilParaLumma(),produtos:lista.map(produtoParaLumma),acompanhando:acompanhando};
+}
+async function chamarLumma(rota,dados){
+  const resposta=await fetch(LUMMA_API_URL.replace(/\/$/,"")+rota,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(dados)
+  });
+  const json=await resposta.json().catch(()=>null);
+  if(!resposta.ok||!json||!json.texto)throw new Error((json&&json.erro)||"A Lumma não respondeu agora.");
+  return json.texto;
+}
+function renderTextoSeguro(texto){
+  const linhas=String(texto||"").split(/\n/);
+  let html="";let emLista=false;
+  const inline=t=>esc(t)
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  linhas.forEach(linha=>{
+    const t=linha.trim();
+    if(!t){if(emLista){html+="</ul>";emLista=false;}return;}
+    if(/^#{1,3}\s+/.test(t)){
+      if(emLista){html+="</ul>";emLista=false;}
+      html+=`<h3 style="margin:1.4rem 0 .6rem">${inline(t.replace(/^#{1,3}\s+/,""))}</h3>`;return;
+    }
+    if(/^[-*]\s+/.test(t)||/^\d+[.)]\s+/.test(t)){
+      if(!emLista){html+='<ul style="margin:.4rem 0 .8rem 1.2rem;line-height:1.7">';emLista=true;}
+      html+=`<li>${inline(t.replace(/^[-*]\s+/,"").replace(/^\d+[.)]\s+/,""))}</li>`;return;
+    }
+    if(emLista){html+="</ul>";emLista=false;}
+    html+=`<p style="margin:.55rem 0;line-height:1.7">${inline(t)}</p>`;
+  });
+  if(emLista)html+="</ul>";
+  return html;
+}
+function nomeProduto(p){return norm(p.nome+" "+p.descricao+" "+p.indicacao);}
+function escolherRotina(candidatos,termos,usados,excluir){
+  const ordenados=candidatos.filter(p=>!usados.has(p.id)&&!(excluir||[]).some(t=>nomeProduto(p).includes(t))).map((p,i)=>{
+    const texto=nomeProduto(p);
+    const combina=termos.some(t=>texto.includes(t));
+    const kit=norm(p.nome).startsWith("kit ")||norm(p.nome).startsWith("duo ")?18:0;
+    return {p:p,pontos:(combina?100:0)-kit-i-Math.min(25,custoMes(p)/4)};
+  }).sort((a,b)=>b.pontos-a.pontos);
+  const escolhido=ordenados[0]&&ordenados[0].pontos>0?ordenados[0].p:null;
+  if(escolhido)usados.add(escolhido.id);
+  return escolhido;
+}
+function passoRotina(titulo,p,explicacao){
+  if(!p)return "";
+  return `<li style="margin-bottom:1rem"><strong>${esc(titulo)}: ${esc(p.nome)}</strong><br>
+  ${formatPrice(p.preco)} na ${esc(p.loja)}, cerca de ${formatPrice(custoMes(p))} por mês de uso.
+  <a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Ver na loja ↗</a><br>
+  <span class="muted">${esc(explicacao)} ${esc(motivo(p))}</span></li>`;
+}
+function rotinaLocalHtml(aviso){
+  const lista=recomendados();
+  const skincare=lista.filter(p=>p.categoria==="Skincare");
+  const cabelo=lista.filter(p=>p.categoria==="Cabelo");
+  const usados=new Set();
+  const limpeza=escolherRotina(skincare,["gel de limpeza","sabonete","limpeza facial","micelar"],usados);
+  const tratamento=escolherRotina(skincare,["serum","vitamina c","antiacne","antissinais","glicolico","mineral 89","antimanchas","retexturizador"],usados,["sabonete","gel de limpeza","protetor solar"]);
+  const hidratacao=escolherRotina(skincare,["hidratante","reparador","cicaplast","locao","baume"],usados,["sabonete","gel de limpeza","protetor solar"]);
+  const protetor=escolherRotina(skincare,["protetor solar","fps"],usados);
+  const produtoCabelo=escolherRotina(cabelo,["shampoo","mascara","cachos","frizz","hidratacao"],usados);
+  const escolhidos=[limpeza,tratamento,hidratacao,protetor].filter(Boolean);
+  const totalMes=escolhidos.reduce((soma,p)=>soma+custoMes(p),0);
+  const orcamento=perfil&&perfil.monthlyBudget?perfil.monthlyBudget:null;
+  const peleSecaOuSensivel=perfil&&["seca","sensivel"].includes(norm(perfil.skinType));
+  const manhaLimpeza=peleSecaOuSensivel
+    ? "De manhã, se sua pele acordar confortável, você pode só enxaguar com água e guardar a limpeza para a noite. Se preferir limpar, use este passo com delicadeza."
+    : "Comece removendo oleosidade e resíduo da noite sem esfregar.";
+  return `<div class="card-dream" style="padding:1.5rem">
+    ${aviso?`<p class="muted">${esc(aviso)}</p>`:""}
+    <h2 style="margin:.4rem 0 .6rem">Sua rotina montada pela Lumma</h2>
+    <p style="line-height:1.7">Eu usei seu perfil${perfil&&perfil.skinType?` de pele ${esc(perfil.skinType.toLowerCase())}`:""}${perfil&&perfil.concerns&&perfil.concerns.length?`, suas queixas de ${esc(perfil.concerns.join(", ").toLowerCase())}`:""} e os produtos que eu acompanho. Não inventei resenha nem produto fora da lista.</p>
+    <h3 style="margin:1.4rem 0 .6rem">Manhã</h3>
+    <ol style="margin-left:1.2rem;line-height:1.65">
+      ${passoRotina("Limpeza",limpeza,manhaLimpeza)}
+      ${passoRotina("Tratamento",tratamento,"Use depois da limpeza e antes do hidratante, seguindo o rótulo. Se for um ativo novo para você, comece em dias alternados.")}
+      ${passoRotina("Hidratação",hidratacao,"Ajuda a manter conforto antes do protetor, principalmente se sua pele repuxa.")}
+      ${passoRotina("Proteção solar",protetor,"É o último passo da manhã. Reaplique conforme o rótulo, principalmente se ficar ao ar livre.")}
+    </ol>
+    <h3 style="margin:1.4rem 0 .6rem">Noite</h3>
+    <ol style="margin-left:1.2rem;line-height:1.65">
+      ${passoRotina("Limpeza",limpeza,"Retire protetor, maquiagem e o dia da pele com calma, sem água muito quente.")}
+      ${passoRotina("Tratamento",tratamento,"É o passo focado nas suas queixas. Não misture com outro ativo forte na mesma noite sem orientação.")}
+      ${passoRotina("Reparo e hidratação",hidratacao,"Feche a rotina para sua pele descansar confortável.")}
+    </ol>
+    ${produtoCabelo?`<h3 style="margin:1.4rem 0 .6rem">Cabelo</h3><ul style="margin-left:1.2rem;line-height:1.65">${passoRotina("Cuidado capilar",produtoCabelo,"Use na frequência indicada no rótulo, ajustando pela resposta do seu cabelo.")}</ul>`:""}
+    <h3 style="margin:1.4rem 0 .6rem">Resumo de custo</h3>
+    <p style="line-height:1.7">Os produtos de skincare escolhidos somam cerca de <strong>${formatPrice(totalMes)} por mês</strong> de uso${orcamento?`, e seu orçamento informado é ${formatPrice(orcamento)} por mês`:""}. ${orcamento&&totalMes>orcamento?"Isso passa do seu orçamento, então vale começar pelo básico, limpeza, hidratação e protetor, e acompanhar preço antes de comprar tudo.":"Isso conversa com o orçamento que você me contou."}</p>
+    <p class="muted" style="line-height:1.7">A Lumma não substitui dermatologista. Se arder, irritar ou piorar, pause e procure orientação profissional.</p>
+  </div>`;
+}
+function renderRotina(){
+  const el=document.getElementById("rotina-content");
+  if(!perfil||!perfil.nome||!perfil.skinType||!perfil.hairType){
+    el.innerHTML=`<div class="card-dream empty-card"><span class="flower">☀️</span><h2>Vamos montar sua rotina?</h2>
+    <p>Complete seu perfil para a Lumma usar sua pele, cabelo, queixas e orçamento.</p>
+    <button class="btn-primary" onclick="show('perfil')">Criar meu perfil →</button></div>`;
+    return;
+  }
+  el.innerHTML=`<div class="card-dream empty-card"><span class="flower">✦</span><h2>${esc(perfil.nome)}, sua rotina está a um toque</h2>
+  <p>${LUMMA_API_URL?"A Lumma vai usar seu perfil e os produtos acompanhados para montar manhã e noite. Eu não envio sua senha nem seu e-mail.":"Nesta versão de teste, a Lumma monta sua rotina aqui no seu navegador, com seu perfil e os produtos acompanhados."}</p>
+  <button class="btn-primary" id="btn-gerar-rotina" onclick="gerarRotina()">Montar minha rotina com a Lumma →</button></div>`;
+}
+async function gerarRotina(){
+  const el=document.getElementById("rotina-content");
+  const btn=document.getElementById("btn-gerar-rotina");
+  if(btn){btn.disabled=true;btn.textContent="A Lumma está montando sua rotina...";}
+  if(!LUMMA_API_URL){
+    el.innerHTML=rotinaLocalHtml("Versão local de teste, feita só com seu perfil e os produtos acompanhados.");
+    return;
+  }
+  try{
+    const texto=await chamarLumma("/rotina",dadosParaLumma(24));
+    el.innerHTML=`<div class="card-dream" style="padding:1.5rem">${renderTextoSeguro(texto)}</div>`;
+  }catch(e){
+    el.innerHTML=rotinaLocalHtml("Não consegui falar com a inteligência da Lumma agora, então montei sua rotina local para você não ficar esperando.");
+  }
+}
+
 /* Lumma */
 function iniciarChat(){
   if(chatIniciado)return;
@@ -378,10 +533,25 @@ function addMsg(who,html){
   div.innerHTML=(who==="luma"?`<span class="msg-avatar"><img src="luma.webp" alt="Lumma" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px"></span>`:"")+`<div class="msg-bubble">${html}</div>`;
   chat.appendChild(div);
   chat.scrollTop=chat.scrollHeight;
+  return div;
 }
 function perguntarSugestao(btn){responderLuma(btn.textContent.trim());}
-function responderLuma(q){
+async function responderLuma(q){
+  if(!LUMMA_API_URL){responderLumaLocal(q);return;}
   addMsg("user",esc(q));
+  const pensando=addMsg("luma","Estou pensando com seu perfil e seus produtos...");
+  try{
+    const dados=dadosParaLumma(24);dados.pergunta=q;
+    const texto=await chamarLumma("/chat",dados);
+    if(pensando)pensando.remove();
+    addMsg("luma",renderTextoSeguro(texto));
+  }catch(e){
+    if(pensando)pensando.remove();
+    responderLumaLocal(q,true);
+  }
+}
+function responderLumaLocal(q,jaMostrouPergunta){
+  if(!jaMostrouPergunta)addMsg("user",esc(q));
   const texto=norm(q);
   let lista=recomendados();
   let intro="Para o seu perfil, minha indicação é";
