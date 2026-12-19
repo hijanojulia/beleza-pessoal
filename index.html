@@ -65,9 +65,9 @@
     </section>
   <section class="melhorias"><p class="selo">Melhorias em breve</p><h2>Estamos construindo com carinho</h2><div class="grade">
 <article class="card"><h3>Mais produtos acompanhados</h3><p>Ampliar a base para cerca de 50 produtos por loja, com coleta automática 2x por dia e histórico de preços.</p></article>
-<article class="card"><h3>Rotina de uso personalizada</h3><p>Ordem de uso dos produtos que você comprou, manhã e noite, a partir do seu perfil.</p></article>
+<article class="card"><h3>Minha rotina com a Lumma</h3><p>Rotina de skincare manhã e noite a partir do seu perfil e dos produtos acompanhados, com o porquê de cada escolha.</p></article>
 <article class="card"><h3>Acompanhamento da evolução</h3><p>Registrar como sua pele e seu cabelo respondem: melhorou a acne, o frizz, as manchas? Ajustamos a rotina com você.</p></article>
-<article class="card"><h3>Lumma cada vez mais inteligente</h3><p>Aprimorar nossa assistente de beleza para responder com seu perfil, suas indicações e seus acompanhamentos.</p></article>
+<article class="card"><h3>Lumma cada vez mais inteligente</h3><p>Estou preparando a Lumma para responder com inteligência artificial usando seu perfil, suas indicações e seus acompanhamentos, sem inventar resenha.</p></article>
 </div></section>
 </main>
   <footer class="home-footer wrap7">
@@ -133,6 +133,7 @@
       <nav class="app-nav" aria-label="Navegação principal">
         <button data-tela="perfil" onclick="show('perfil')"><span>◉</span>Perfil</button>
         <button data-tela="indicacoes" onclick="show('indicacoes')"><span>✦</span>Indicações</button>
+        <button data-tela="rotina" onclick="show('rotina')"><span>☀</span>Minha rotina</button>
         <button data-tela="acompanhamentos" onclick="show('acompanhamentos')"><span>🔔</span>Acompanhamentos</button>
         <button data-tela="luma" onclick="show('luma')"><span>💬</span>Assistente</button>
       </nav>
@@ -156,6 +157,14 @@
 
     <section class="tela" id="tela-indicacoes" hidden>
       <div id="indicacoes-content"></div>
+    </section>
+
+    <section class="tela" id="tela-rotina" hidden>
+      <div class="narrow5">
+        <div class="page-heading"><p class="eyebrow">Skincare do seu jeitinho</p><h1>Minha rotina</h1><p>A Lumma monta sua rotina de manhã e noite usando seu perfil e os produtos acompanhados, com preço, loja, link e o porquê de cada escolha.</p></div>
+        <div id="rotina-content"></div>
+        <p class="fineprint">A Lumma não substitui dermatologista. Comece aos poucos, siga o rótulo e procure orientação profissional em caso de irritação, alergia, acne persistente ou manchas.</p>
+      </div>
     </section>
 
     <section class="tela" id="tela-acompanhamentos" hidden>
@@ -186,9 +195,10 @@
       </div>
     </section>
   </main>
-  <nav class="mobile-nav" aria-label="Navegação principal">
+  <nav class="mobile-nav" style="grid-template-columns:repeat(5,1fr)" aria-label="Navegação principal">
     <button data-tela="perfil" onclick="show('perfil')"><span>◉</span>Perfil</button>
     <button data-tela="indicacoes" onclick="show('indicacoes')"><span>✦</span>Indicações</button>
+    <button data-tela="rotina" onclick="show('rotina')"><span>☀</span>Rotina</button>
     <button data-tela="acompanhamentos" onclick="show('acompanhamentos')"><span>🔔</span>Acompanhamentos</button>
     <button data-tela="luma" onclick="show('luma')"><span>💬</span>Assistente</button>
   </nav>

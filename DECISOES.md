@@ -39,6 +39,18 @@ Meu próximo passo para conectar de verdade: vou criar um backend seguro com aut
 
 Veja também [SECURITY.md](SECURITY.md).
 
+## Por que eu escolhi a Gemini gratuita para a Lumma
+
+Em 19/12/2026 eu decidi deixar a Lumma mais inteligente com a Gemini gratuita, porque eu quero que ela monte opções de skincare e uma rotina de manhã e noite usando o que a pessoa escreveu no perfil e os produtos que eu acompanho, sem tirar informação do nada.
+
+Eu preparei um backend em Cloudflare Worker, na pasta `backend`, com as rotas `POST /rotina` e `POST /chat`. Eu não coloquei nenhuma chave real no código. Quando eu criar minha chave no Google AI Studio, eu vou guardar essa chave somente como segredo `GEMINI_API_KEY` no Cloudflare. Meu site público nunca vai guardar chave, senha ou token, porque qualquer pessoa veria no GitHub e poderia usar na minha conta.
+
+Eu limitei o backend para aceitar chamadas do meu site em `https://hijanojulia.github.io` e coloquei um limite básico de pedidos por IP para o teste com minhas amigas. Eu sei que CORS não é login e que esse limite em memória é só o começo. Antes de abrir para muita gente, eu quero reforçar com autenticação, Turnstile ou limite durável.
+
+Eu também deixei uma regra clara para a Lumma: ela só pode usar perfil e produtos fornecidos, precisa citar preço, loja e link como foram fornecidos, não pode inventar resenha, avaliação, ingrediente ou resultado, e precisa avisar que não substitui dermatologista. Eu não envio senha nem e-mail para a Gemini, só perfil de beleza, produtos e acompanhamentos necessários para responder. Como eu vou usar o plano gratuito, eu preciso conferir as condições atuais do Google sobre o conteúdo enviado e mandar o mínimo necessário.
+
+Enquanto eu não publico o backend e não preencho `LUMMA_API_URL` no site, a seção **Minha rotina** já funciona localmente no navegador, montando manhã e noite com perfil e produtos acompanhados. Fiz assim para minhas amigas testarem agora, sem eu fingir que a inteligência já está ligada antes de estar.
+
 ## Criação da Lumma
 
 Eu decidi que a Lumma é uma personagem ilustrada inspirada em mim, não uma foto de mulher real.
@@ -61,7 +73,6 @@ Planejei meu post de lançamento para quarta-feira, 23/12/2026, com vídeo grava
 
 - Vou incluir mais produtos acompanhados, rumo a cerca de 50 por loja.
 - Quero criar uma seção de comparar preços do mesmo produto em lojas diferentes, para você decidir onde comprar, como minha amiga sugeriu.
-- Quero criar uma rotina de uso personalizada, manhã e noite, a partir do seu perfil.
 - Quero acompanhar a evolução da sua pele e do seu cabelo para ajustar sua rotina.
-- Vou aprimorar a Lumma com seu perfil, suas indicações e seus acompanhamentos.
+- Vou publicar meu backend seguro e ligar a Lumma na Gemini gratuita para ela montar rotina e responder com seu perfil, suas indicações e seus acompanhamentos.
 - Vou conectar meu site ao Databricks de forma segura.
