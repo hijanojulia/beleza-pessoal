@@ -1,8 +1,8 @@
 const produtos=[
-{id:"lola01",nome:"Kit Lola Ondulados shampoo, condicionador e creme texturizador",marca:"Lola Cosmetics",loja:"Pague Menos",preco:109.90,menor:109.90,meses:4,nota:4.6,indicacao:"frizz"},
-{id:"darrow01",nome:"Sabonete Darrow Actine antiacne 70g",marca:"Darrow",loja:"Drogarias Pacheco",preco:29.59,menor:29.59,meses:2,nota:4.7,indicacao:"acne"},
-{id:"cicaplast01",nome:"Cicaplast Baume B5+ 40ml",marca:"La Roche-Posay",loja:"Pague Menos",preco:78.99,menor:78.99,meses:2,nota:4.9,indicacao:"ressecamento"},
-{id:"principia01",nome:"Protetor Solar Principia PS-01 FPS 60 antioleosidade 40ml",marca:"Principia",loja:"Farmácias Nissei",preco:49.90,menor:49.90,meses:1.5,nota:4.8,indicacao:"oleosidade"}];
+{id:"lola01",nome:"Kit Lola Ondulados shampoo, condicionador e creme texturizador",marca:"Lola Cosmetics",loja:"Pague Menos",link:"https://www.paguemenos.com.br/kit-lola-cosmetics-ondulados-%E2%80%93-shampoo-500ml---creme-texturizador-500g---condicionador-500g-kit-194739/p",emoji:"🧴",preco:109.90,menor:109.90,meses:4,nota:4.6,indicacao:"frizz"},
+{id:"darrow01",nome:"Sabonete Darrow Actine antiacne 70g",marca:"Darrow",loja:"Drogarias Pacheco",link:"https://www.drogariaspacheco.com.br/sabonete-em-barra-facial-darrow-pele-acneica-70g/p?idsku=702773&utm_source=facebook&utm_medium=ads",emoji:"🧼",preco:29.59,menor:29.59,meses:2,nota:4.7,indicacao:"acne"},
+{id:"cicaplast01",nome:"Cicaplast Baume B5+ 40ml",marca:"La Roche-Posay",loja:"Pague Menos",link:"https://bula.com.br/pague-menos/p/cicaplast-baume-b5-la-roche-posay-creme-multirreparador-calmante-40ml-7908615000244",emoji:"🫙",preco:78.99,menor:78.99,meses:2,nota:4.9,indicacao:"ressecamento"},
+{id:"principia01",nome:"Protetor Solar Principia PS-01 FPS 60 antioleosidade 40ml",marca:"Principia",loja:"Farmácias Nissei",link:"https://www.farmaciasnissei.com.br/princi-agr",emoji:"☀️",preco:49.90,menor:49.90,meses:1.5,nota:4.8,indicacao:"oleosidade"}];
 let usuario=JSON.parse(localStorage.getItem("usuario")||"null");
 let perfil=JSON.parse(localStorage.getItem("perfil")||"null");
 let acompanhando=JSON.parse(localStorage.getItem("acompanhando")||"[]");
@@ -25,11 +25,11 @@ function score(p){return (p.nota*10-custoMes(p)/5).toFixed(1)}
 function renderProdutos(){
   document.getElementById("titulo-indicacoes").textContent="Indicações para você"+(usuario?", "+usuario.nome:"");
   document.getElementById("lista-produtos").innerHTML=[...produtos].sort((a,b)=>score(b)-score(a)).map(p=>`
-  <article class="card"><span class="badge">custo-benefício ${score(p)}</span><h3>${p.nome}</h3>
+  <article class="card"><div class="foto-produto">${p.emoji||"🧴"}</div><span class="badge">custo-benefício ${score(p)}</span><h3>${p.nome}</h3>
   <p>${p.marca} · ${p.loja}</p><p>R$ ${p.preco.toFixed(2)} · dura ${p.meses} meses<br>
   <strong>R$ ${custoMes(p).toFixed(2)} por mês</strong> · nota ${p.nota} ⭐</p>
   <p>Combina com seu perfil para ${p.indicacao}.</p>
-  <button onclick="acompanhar('${p.id}')">Acompanhar preço</button></article>`).join("");
+  <a class="botao-loja" href="${p.link}" target="_blank" rel="noopener noreferrer">Ver na loja</a> <button onclick="acompanhar('${p.id}')">Acompanhar preço</button></article>`).join("");
 }
 function acompanhar(id){if(!acompanhando.includes(id))acompanhando.push(id);
 localStorage.setItem("acompanhando",JSON.stringify(acompanhando));renderAcompanhamentos();show("acompanhamentos");}
