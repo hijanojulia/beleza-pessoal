@@ -1,66 +1,223 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beleza Pessoal — sua beleza, do seu jeitinho</title><link rel="stylesheet" href="style.css"></head>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beleza Pessoal — sua beleza, do seu jeitinho</title>
+<meta name="description" content="Descubra produtos de skincare e cabelo que combinam com seu perfil e acompanhe preços com carinho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><a class="logo" href="#" onclick="show('inicio')">👑 Beleza Pessoal</a>
-<nav id="nav">
-<button data-tela="inicio" onclick="show('inicio')">Início</button>
-<button data-tela="perfil" onclick="show('perfil')">Perfil</button>
-<button data-tela="indicacoes" onclick="show('indicacoes')">Indicações</button>
-<button data-tela="acompanhamentos" onclick="show('acompanhamentos')">Acompanhamentos</button>
-<button data-tela="luma" onclick="show('luma')">Assistente</button>
-</nav>
-<div id="auth-area"></div></header>
-<main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- HOME -->
 <section class="tela" id="tela-inicio">
-<div class="hero"><div>
-<span class="selo">✦ Seu ritual de autocuidado</span>
-<h1>Sua beleza, <em>do seu jeitinho</em></h1>
-<p>O Beleza Pessoal indica produtos que combinam com você e acompanha preços para cuidar da sua beleza sem pesar no bolso.</p><div class="selos"><span>Perfil personalizado</span><span>Preços em um só lugar</span><span>Assistente exclusiva</span></div>
-<button class="primario" onclick="show('cadastro')">Criar meu perfil →</button>
-<button class="claro" onclick="show('login')">Já tenho conta</button>
-</div><div class="espelho"><div class="coroa">👑</div><div class="oval"></div><div class="prateleira"><span>🧴</span><span>🫙</span><span>🧴</span><span>🫙</span></div>
-<div class="flutuante esquerda">● Preço caiu<br><small>aviso nos acompanhamentos</small></div>
-<div class="flutuante direita">★ 4,8<br><small>avaliação média</small></div></div></div>
-<div class="feito"><p class="selo">Feito para você</p><h2>Seu perfil, suas escolhas</h2><div class="grade"><div class="card"><h3>Custo-benefício</h3><p>Preço dividido pelos meses de uso, para comparar com justiça.</p></div><div class="card"><h3>Beleza inteligente ✨</h3><p>Indicações pelo seu perfil, com o motivo de cada escolha.</p></div><div class="card"><h3>Simples e especial</h3><p>Histórico de preço para saber se hoje é mesmo o menor valor.</p></div></div></div>
-<div class="passos"><h2>Cuidar de você ficou mais fácil</h2><div class="grade"><div class="card"><strong>01</strong><h3>Conte sobre você</h3><p>Pele, cabelo, queixas e preferências: cada detalhe ajuda a deixar as escolhas mais suas.</p></div><div class="card"><strong>02</strong><h3>Receba suas indicações</h3><p>Veja produtos escolhidos para o seu perfil, com preço, rendimento e o motivo de cada escolha.</p></div><div class="card"><strong>03</strong><h3>Acompanhe e economize</h3><p>Defina seu preço-alvo e encontre o momento certo para levar seus favoritos para casa.</p></div></div></div>
-<div class="aviso-teste"><strong>Quer testar?</strong> Crie uma conta de teste aqui mesmo, monte seu perfil e veja as indicações. Nesta versão, seu cadastro fica só no seu navegador, sem enviar senha para lugar nenhum. Produtos e preços reais, coletados com data, com link para a loja. Próximos passos: ligação com Databricks e coleta automática diária.</div><div class="lojas"><p>Acompanhamos preços nestas lojas</p><div class="logos">
-<span>amazon</span><span>mercado livre</span><span>beleza na web</span><span>época cosméticos</span>
-</div></div>
+  <header class="home-header wrap7">
+    <a class="logo" href="#" onclick="show('inicio');return false" aria-label="Beleza Pessoal — início"></a>
+    <button class="btn-ghost" id="home-entrar" onclick="irEntrar()">Entrar <span aria-hidden="true">→</span></button>
+  </header>
+  <main>
+    <section class="hero wrap7">
+      <div class="hero-copy">
+        <div class="eyebrow-pill"><span class="spark">✦</span>Seu ritual de autocuidado</div>
+        <h1>Sua beleza,<br><em>do seu jeitinho.</em></h1>
+        <p class="hero-text">O Beleza Pessoal indica produtos que combinam com você e acompanha preços para cuidar da sua beleza sem pesar no bolso.</p>
+        <div class="hero-cta">
+          <button class="btn-primary btn-lg" onclick="irEntrar()">Criar meu perfil <span aria-hidden="true">→</span></button>
+          <p class="mini"><span class="heart">♥</span>Leva só 2 minutinhos</p>
+        </div>
+        <div class="hero-selos">
+          <span><i>◉</i>Perfil personalizado</span>
+          <span><i class="gold-i">⬡</i>Preços em um só lugar</span>
+          <span><i>♥</i>Assistente exclusiva</span>
+        </div>
+        <p class="lojas-mini">Acompanhamos preços em amazon · mercado livre · beleza na web · época cosméticos</p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <div class="hero-card" role="img" aria-label="Produtos de beleza sobre seda rosa com pétalas e detalhes dourados">
+          <svg viewBox="0 0 590 442" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3ee"/><stop offset=".45" stop-color="#f6c3d9"/><stop offset="1" stop-color="#e99abd"/></linearGradient>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe9f2"/><stop offset="1" stop-color="#f4b8d0"/></linearGradient>
+              <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8cf8f"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>
+            </defs>
+            <rect width="590" height="442" fill="url(#silk)"/>
+            <path d="M0 330 C140 270 230 390 360 330 C470 280 540 350 590 320 L590 442 L0 442Z" fill="#f9d3e4" opacity=".75"/>
+            <path d="M0 380 C160 330 280 430 430 375 C510 346 555 385 590 365 L590 442 L0 442Z" fill="#f2aecb" opacity=".55"/>
+            <g fill="#e77aa8" opacity=".55">
+              <ellipse cx="92" cy="96" rx="34" ry="16" transform="rotate(-28 92 96)"/><ellipse cx="500" cy="82" rx="40" ry="18" transform="rotate(24 500 82)"/>
+              <ellipse cx="455" cy="150" rx="28" ry="13" transform="rotate(-18 455 150)"/><ellipse cx="120" cy="350" rx="38" ry="16" transform="rotate(18 120 350)"/>
+              <ellipse cx="520" cy="340" rx="34" ry="15" transform="rotate(-24 520 340)"/>
+            </g>
+            <g>
+              <rect x="178" y="150" width="86" height="196" rx="20" fill="url(#glass)" stroke="#ffffff" stroke-width="3"/>
+              <rect x="202" y="104" width="38" height="52" rx="8" fill="url(#goldg)"/>
+              <rect x="194" y="205" width="54" height="74" rx="10" fill="#ffffff" opacity=".92"/>
+              <text x="221" y="238" text-anchor="middle" font-family="Georgia" font-size="17" fill="#a33d6d">Beleza</text>
+              <text x="221" y="259" text-anchor="middle" font-family="Georgia" font-size="13" fill="#a33d6d">Pessoal</text>
+              <rect x="292" y="196" width="104" height="150" rx="24" fill="#fff7fa" stroke="#ffffff" stroke-width="3"/>
+              <rect x="306" y="168" width="76" height="36" rx="14" fill="url(#goldg)"/>
+              <circle cx="344" cy="262" r="30" fill="#fbe3ee"/><text x="344" y="270" text-anchor="middle" font-size="24" fill="#c94f86">♥</text>
+              <rect x="416" y="238" width="62" height="108" rx="16" fill="url(#glass)" stroke="#ffffff" stroke-width="3"/>
+              <rect x="434" y="204" width="26" height="40" rx="7" fill="#8e3a62"/>
+              <path d="M120 346 q70 -26 150 -6 q110 26 220 -8" stroke="#c49a3c" stroke-width="3" fill="none" opacity=".65"/>
+              <g fill="#fff3f8"><circle cx="140" cy="150" r="5"/><circle cx="470" cy="220" r="6"/><circle cx="392" cy="110" r="4"/><circle cx="96" cy="260" r="4"/></g>
+              <g fill="#c49a3c"><path d="M132 196l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M478 128l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="float-card float-left">
+          <span class="float-icon">♥</span>
+          <div><p>Feito para você</p><strong>Seu perfil, suas escolhas</strong></div>
+        </div>
+        <div class="float-card float-right">
+          <p>Custo-benefício</p><strong>Beleza inteligente ✨</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-band">
+      <div class="wrap6">
+        <div class="center">
+          <p class="eyebrow">Simples e especial</p>
+          <h2>Cuidar de você ficou mais fácil</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="card-dream step-card"><span class="step-num">01</span><span class="step-icon">◉</span><h3>Conte sobre você</h3><p>Pele, cabelo, queixas e preferências: cada detalhe ajuda a deixar as escolhas mais suas.</p></article>
+          <article class="card-dream step-card"><span class="step-num">02</span><span class="step-icon">✦</span><h3>Receba suas indicações</h3><p>Veja produtos escolhidos para o seu perfil, com preço, rendimento e o motivo de cada escolha.</p></article>
+          <article class="card-dream step-card"><span class="step-num">03</span><span class="step-icon gold-icon">⬡</span><h3>Acompanhe e economize</h3><p>Defina seu preço-alvo e encontre o momento certo para levar seus favoritos para casa.</p></article>
+        </div>
+        <div class="test-note"><strong>Quer testar?</strong> Crie uma conta de teste aqui mesmo, monte seu perfil e veja as indicações. Nesta versão, seu cadastro fica só no seu navegador, sem enviar senha para lugar nenhum. Produtos e preços reais, coletados com data, com link para a loja.</div>
+      </div>
+    </section>
+  </main>
+  <footer class="home-footer wrap7">
+    <a class="logo" href="#" onclick="show('inicio');return false"></a>
+    <p>Informações e preços demonstrativos. As indicações não substituem orientação dermatológica.</p>
+  </footer>
 </section>
-<section class="tela" id="tela-cadastro" hidden><div class="painel">
-<h2>Criar sua conta</h2><p>Primeiro seu cadastro, depois seu perfil de beleza e suas indicações.</p>
-<form id="form-cadastro">
-<label>Nome <input name="nome" required></label>
-<label>E-mail <input name="email" type="email" required></label>
-<label>Senha <input name="senha" type="password" required minlength="6"></label>
-<button class="primario" type="submit">Criar conta e montar meu perfil</button></form>
-<p>Já tem conta? <a href="#" onclick="show('login');return false">Entrar</a></p>
-<small>Versão de teste: sua conta fica salva só neste navegador. Antes de abrir para outras pessoas, o cadastro vai para um banco seguro, sem senha no código.</small>
-</div></section>
-<section class="tela" id="tela-login" hidden><div class="painel">
-<h2>Entrar</h2>
-<form id="form-login"><label>E-mail <input name="email" type="email" required></label>
-<label>Senha <input name="senha" type="password" required></label>
-<button class="primario" type="submit">Entrar</button></form>
-<p>Ainda não tem conta? <a href="#" onclick="show('cadastro');return false">Criar conta</a></p></div></section>
-<section class="tela" id="tela-perfil" hidden><div class="painel">
-<h2>Seu perfil de beleza</h2>
-<form id="form-perfil">
-<label>Tipo de pele <select name="tipo_pele"><option>Oleosa</option><option>Mista</option><option>Seca</option><option>Sensível</option><option>Normal</option></select></label>
-<label>Tipo de cabelo <select name="tipo_cabelo"><option>Ondulado</option><option>Liso</option><option>Cacheado</option><option>Crespo</option></select></label>
-<label>Principais queixas <input name="queixas" placeholder="acne, frizz, manchas"></label>
-<label>Orçamento mensal sem culpa (R$) <input name="orcamento" type="number" value="150"></label>
-<label>Marcas que ama <input name="marcas_ama"></label>
-<label>Marcas que evita <input name="marcas_evita"></label>
-<label class="check"><input type="checkbox" name="vegano"> Prefiro produtos veganos</label>
-<button class="primario" type="submit">Salvar perfil e ver indicações</button></form></div></section>
-<section class="tela" id="tela-indicacoes" hidden>
-<h2 id="titulo-indicacoes">Indicações para você</h2><div id="lista-produtos" class="grade"></div></section>
-<section class="tela" id="tela-acompanhamentos" hidden>
-<h2>Meus acompanhamentos</h2><div id="lista-acompanhamentos" class="grade"></div></section>
-<section class="tela" id="tela-luma" hidden><div class="painel">
-<h2>Assistente Luma</h2><div id="chat"></div>
-<form id="form-luma"><input name="pergunta" placeholder="Pergunte sobre seus produtos"><button class="primario">Enviar</button></form>
-</div></section>
-</main><script src="app.js"></script></body></html>
+
+<!-- ENTRAR -->
+<section class="tela" id="tela-entrar" hidden>
+  <div class="auth-page">
+    <a class="logo auth-logo" href="#" onclick="show('inicio');return false"></a>
+    <main class="auth-shell">
+      <div class="auth-photo" aria-hidden="true">
+        <div class="auth-photo-art">
+          <span class="auth-bottle b1"></span><span class="auth-bottle b2"></span><span class="auth-bottle b3"></span>
+          <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span>
+        </div>
+        <div class="auth-photo-card">
+          <span class="heart big-heart">♥</span>
+          <p class="auth-photo-title">Seu ritual de beleza salvo com carinho.</p>
+          <p>Perfil, favoritos e conversas em todos os seus aparelhos.</p>
+        </div>
+      </div>
+      <div class="auth-form">
+        <p class="eyebrow">Seu cantinho</p>
+        <h1 id="auth-title">Crie sua conta</h1>
+        <p class="muted" id="auth-sub">Só alguns dados para guardar suas escolhas.</p>
+        <div id="auth-social">
+          <div class="social-grid">
+            <button type="button" class="btn-social google-btn" onclick="googleVisual()"><span class="google-mark"></span>Continuar com Google</button>
+            <button type="button" class="btn-social" onclick="toast('Nesta versão de teste, entre com seu e-mail aqui mesmo.')">♡ Continuar com Lovable</button>
+          </div>
+          <div class="divider"><span></span>ou com seu e-mail<span></span></div>
+        </div>
+        <form id="form-auth">
+          <div class="field" id="field-nome">
+            <label for="auth-nome">Como podemos chamar você?</label>
+            <input id="auth-nome" name="nome" placeholder="Seu nome" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="auth-email">E-mail</label>
+            <input id="auth-email" name="email" type="email" placeholder="voce@email.com" required autocomplete="email">
+          </div>
+          <div class="field" id="field-senha">
+            <div class="label-row"><label for="auth-senha">Senha</label><button type="button" class="link-btn" id="forgot-btn" hidden onclick="setAuthMode('forgot')">Esqueci minha senha</button></div>
+            <input id="auth-senha" name="senha" type="password" minlength="6" placeholder="Pelo menos 6 caracteres" autocomplete="current-password">
+          </div>
+          <button class="btn-primary btn-full" type="submit" id="auth-submit">Criar minha conta <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch" id="auth-switch"></p>
+        <p class="auth-note">Versão de teste: sua conta fica salva só neste navegador. Antes de abrir para outras pessoas, o cadastro vai para um banco seguro, sem senha no código.</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- APP INTERNO -->
+<div id="app-shell" hidden>
+  <header class="app-header">
+    <div class="wrap7 app-header-in">
+      <a class="logo" href="#" onclick="show('perfil');return false" aria-label="Beleza Pessoal — início"></a>
+      <nav class="app-nav" aria-label="Navegação principal">
+        <button data-tela="perfil" onclick="show('perfil')"><span>◉</span>Perfil</button>
+        <button data-tela="indicacoes" onclick="show('indicacoes')"><span>✦</span>Indicações</button>
+        <button data-tela="acompanhamentos" onclick="show('acompanhamentos')"><span>🔔</span>Acompanhamentos</button>
+        <button data-tela="luma" onclick="show('luma')"><span>💬</span>Assistente</button>
+      </nav>
+      <div class="app-user"><span id="user-chip">Meu espaço</span><button class="icon-btn" onclick="sair()" aria-label="Sair da conta" title="Sair da conta">↪</button></div>
+    </div>
+  </header>
+  <main class="wrap7 app-main">
+    <section class="tela" id="tela-perfil" hidden>
+      <div class="narrow5">
+        <div class="page-heading"><p class="eyebrow">Seu perfil</p><h1 id="perfil-title">Vamos conhecer você</h1><p>Responda com calma. Suas escolhas deixam as indicações muito mais pessoais.</p></div>
+        <div class="progress-grid" id="progress-grid" aria-label="Etapa 1 de 4"></div>
+        <div class="card-dream perfil-card">
+          <div id="perfil-step"></div>
+          <div class="perfil-nav">
+            <button class="btn-ghost" id="perfil-voltar" onclick="perfilVoltar()">← Voltar</button>
+            <button class="btn-primary" id="perfil-continuar" onclick="perfilContinuar()">Continuar →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tela" id="tela-indicacoes" hidden>
+      <div id="indicacoes-content"></div>
+    </section>
+
+    <section class="tela" id="tela-acompanhamentos" hidden>
+      <div class="narrow5">
+        <div class="page-heading"><p class="eyebrow">Seus favoritos</p><h1>Meus acompanhamentos</h1><p>Seus produtos queridinhos, suas metas de preço e um aviso especial quando aparece uma queda.</p></div>
+        <div id="acompanhamentos-content"></div>
+        <p class="fineprint">Preços e histórico demonstrativos nesta versão. Consulte a loja para confirmar o valor final.</p>
+      </div>
+    </section>
+
+    <section class="tela" id="tela-luma" hidden>
+      <div class="narrow5">
+        <div class="page-heading"><p class="eyebrow">Assistente exclusiva</p><h1>Converse com a Luma</h1><p>Sua assistente de beleza: ela olha seu perfil, suas indicações e seus acompanhamentos para responder com preço, custo por mês e o motivo de cada escolha.</p></div>
+        <div class="card-dream luma-card">
+          <div class="luma-head"><span class="luma-avatar" aria-hidden="true"></span><div><strong>Luma</strong><p>sua assistente de beleza</p></div><span class="online-dot" title="online"></span></div>
+          <div id="chat" class="chat"></div>
+          <div class="suggestions">
+            <button onclick="perguntarSugestao(this)">Quero um shampoo para cabelos ondulados de melhor custo-benefício</button>
+            <button onclick="perguntarSugestao(this)">Qual protetor solar combina com pele oleosa?</button>
+            <button onclick="perguntarSugestao(this)">Algo para acne sem pesar no bolso?</button>
+            <button onclick="perguntarSugestao(this)">O que estou acompanhando?</button>
+          </div>
+          <form id="form-luma" class="luma-form">
+            <input name="pergunta" placeholder="Pergunte para a Luma sobre seus produtos..." autocomplete="off" required>
+            <button class="btn-primary" type="submit">Enviar →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="mobile-nav" aria-label="Navegação principal">
+    <button data-tela="perfil" onclick="show('perfil')"><span>◉</span>Perfil</button>
+    <button data-tela="indicacoes" onclick="show('indicacoes')"><span>✦</span>Indicações</button>
+    <button data-tela="acompanhamentos" onclick="show('acompanhamentos')"><span>🔔</span>Acompanhamentos</button>
+    <button data-tela="luma" onclick="show('luma')"><span>💬</span>Assistente</button>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
