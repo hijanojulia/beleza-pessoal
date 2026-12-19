@@ -1,13 +1,21 @@
-# Decisões que eu tomei no Beleza Pessoal
+# Decisões que eu tomei na Lumma
 
 Eu registrei aqui as decisões que tomei construindo esse projeto, em 19/12/2026, para quem chegar no repositório entender o porquê de cada escolha.
 
 ## O que é
 
-Eu fiz um sistema pessoal de beleza por custo-benefício: você responde um perfil de pele, cabelo, queixas, orçamento e marcas, recebe indicações pelo custo por mês de uso, acompanha preço com histórico e conversa com minha assistente Luma.
+Eu fiz um sistema pessoal de beleza por custo-benefício: você responde um perfil de pele, cabelo, queixas, orçamento e marcas, recebe indicações pelo custo por mês de uso, acompanha preço com histórico e conversa com minha assistente Lumma.
 
 Site: https://hijanojulia.github.io/beleza-pessoal/
 Repositório: https://github.com/hijanojulia/beleza-pessoal
+
+## Por que eu renomeei para Lumma
+
+Em 19/12/2026 eu renomeei meu projeto de Beleza Pessoal para Lumma - Sua assistente de beleza. Fiz isso porque achei Beleza Pessoal genérico demais para o que eu estou construindo. Eu me inspirei em nomes internacionais curtos de apps de beleza, que viram marca fácil de lembrar, e escolhi Lumma porque ela já é a minha personagem e a minha assistente, então o nome do sistema e o nome dela ficam consistentes.
+
+Por enquanto eu mantive o endereço do site e o nome do repositório como estavam, para não quebrar os links que eu já compartilhei. Eu troquei o nome que aparece no site e nos documentos.
+
+Nesse mesmo dia, uma amiga minha sugeriu eu incluir uma seção de comparar preços, com o mesmo produto e os preços dele em lojas diferentes, para ela decidir onde comprar. Eu gostei da ideia e deixei registrada aqui como melhoria futura, porque comparar o mesmo produto entre lojas é o coração do custo-benefício que eu quero entregar.
 
 ## Por que 50 produtos inicialmente
 
@@ -27,13 +35,13 @@ Fiz assim porque meu site público não pode guardar token do Databricks, chave 
 
 Hoje, na minha versão de teste, sua conta, seu perfil e seus acompanhamentos ficam só no seu navegador, em localStorage, e minhas indicações vêm de uma lista no próprio site. Eu avisei isso na tela de cadastro.
 
-Meu próximo passo para conectar de verdade: vou criar um backend seguro com autenticação, salvar seu perfil em `perfil_cliente`, ler suas indicações da view `recomendacoes`, gravar seu acompanhar em `acompanhando` com preço alvo, mostrar preço atual, menor preço e histórico real, e fazer a Luma responder com seu perfil, suas indicações e seus acompanhamentos. Antes de eu vender qualquer coisa, vou revisar termos, privacidade, LGPD, consentimento, exclusão de conta e retenção de dados.
+Meu próximo passo para conectar de verdade: vou criar um backend seguro com autenticação, salvar seu perfil em `perfil_cliente`, ler suas indicações da view `recomendacoes`, gravar seu acompanhar em `acompanhando` com preço alvo, mostrar preço atual, menor preço e histórico real, e fazer a Lumma responder com seu perfil, suas indicações e seus acompanhamentos. Antes de eu vender qualquer coisa, vou revisar termos, privacidade, LGPD, consentimento, exclusão de conta e retenção de dados.
 
 Veja também [SECURITY.md](SECURITY.md).
 
-## Criação da Luma
+## Criação da Lumma
 
-Eu decidi que a Luma é uma personagem ilustrada inspirada em mim, não uma foto de mulher real.
+Eu decidi que a Lumma é uma personagem ilustrada inspirada em mim, não uma foto de mulher real.
 
 Eu peguei uma foto minha em 19/12/2026 e criei um personagem em desenho, como se fosse eu. Mantive meu cabelo longo ondulado, minha tatuagem de folhinhas no braço e minha unha preta, em estilo aquarela delicado, e coloquei ela como avatar da assistente no meu site, no topo da conversa e ao lado de cada mensagem dela, no arquivo `luma.webp`.
 
@@ -45,14 +53,15 @@ Eu decidi que o visual do meu site segue o protótipo que eu fiz no Lovable, pá
 
 ## Divulgação
 
-Eu decidi divulgar como meu estudo pessoal de dados em beleza, um sistema de dados de ponta a ponta para recomendar por custo-benefício, e não só como um site. Meu núcleo é ingestão de dados, organização no Databricks, regras de decisão e ranking, análise de histórico de preços no tempo, recomendação por perfil, IA aplicada na Luma, qualidade de dados, segurança e governança.
+Eu decidi divulgar como meu estudo pessoal de dados em beleza, um sistema de dados de ponta a ponta para recomendar por custo-benefício, e não só como um site. Meu núcleo é ingestão de dados, organização no Databricks, regras de decisão e ranking, análise de histórico de preços no tempo, recomendação por perfil, IA aplicada na Lumma, qualidade de dados, segurança e governança.
 
 Planejei meu post de lançamento para quarta-feira, 23/12/2026, com vídeo gravado da tela real do meu site funcionando.
 
 ## Melhorias em breve
 
-- Mais produtos acompanhados, rumo a cerca de 50 por loja.
-- Rotina de uso personalizada, manhã e noite, a partir do perfil.
-- Acompanhamento da evolução da pele e do cabelo para ajustar a rotina.
-- Aprimoramento da Luma com perfil, indicações e acompanhamentos.
-- Conexão segura do site ao Databricks.
+- Vou incluir mais produtos acompanhados, rumo a cerca de 50 por loja.
+- Quero criar uma seção de comparar preços do mesmo produto em lojas diferentes, para você decidir onde comprar, como minha amiga sugeriu.
+- Quero criar uma rotina de uso personalizada, manhã e noite, a partir do seu perfil.
+- Quero acompanhar a evolução da sua pele e do seu cabelo para ajustar sua rotina.
+- Vou aprimorar a Lumma com seu perfil, suas indicações e seus acompanhamentos.
+- Vou conectar meu site ao Databricks de forma segura.

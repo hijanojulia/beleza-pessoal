@@ -1,4 +1,4 @@
-# Segurança do Beleza Pessoal
+# Segurança da Lumma
 
 Eu pensei esse projeto com cuidado desde o começo. Beleza é pessoal, e dado pessoal merece respeito.
 
@@ -18,7 +18,7 @@ Eu pensei esse projeto com cuidado desde o começo. Beleza é pessoal, e dado pe
 
 ## Antes de virar produto
 
-- Se um dia eu oferecer o Beleza Pessoal para outras pessoas, vou revisar termos de uso, privacidade e LGPD antes de qualquer cobrança.
+- Se um dia eu oferecer a Lumma para outras pessoas, vou revisar termos de uso, privacidade e LGPD antes de qualquer cobrança.
 - Vou pedir seu consentimento de forma clara para guardar seu perfil e acompanhar produtos.
 - Você vai poder apagar seu perfil e seus acompanhamentos quando quiser.
 
