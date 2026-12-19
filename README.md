@@ -67,3 +67,6 @@ O próximo passo é deixar a coleta de preços rodando todo dia, com um job diá
 
 Se você encontrar algum problema de segurança por aqui, dá uma olhada no [SECURITY.md](SECURITY.md). Lá eu explico como me avisar de um jeito reservado, sem expor detalhes em público antes da hora.
 
+## Quer testar?
+
+Se você chegou aqui pelo meu currículo, pode testar a página em https://hijanojulia.github.io/beleza-pessoal/ . É só criar uma conta de teste e passear um pouco por lá. Essa conta fica guardada só no seu navegador, e nenhuma senha é enviada para mim nem para outro servidor. Os produtos e os preços que aparecem são reais, com a data da coleta e o link da loja para você conferir. Meu próximo passo é ligar essa frente ao Databricks e deixar a coleta de preços rodando todo dia.
