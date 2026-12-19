@@ -4,6 +4,19 @@ Um projeto pessoal para organizar minha rotina de beleza sem depender de mil aba
 
 Este repositório também é um estudo meu em Databricks. Estou usando o projeto para aprender na prática, com um tema que eu uso no dia a dia e que me dá vontade de continuar mexendo.
 
+## Onde o projeto está agora
+
+O protótipo visual já foi aprovado e eu gostei do caminho que ele tomou. Entre as opções que eu estava avaliando, escolhi ficar com uma frente bonita e gostosa de usar, com o Databricks cuidando da parte de dados por trás. Assim a experiência continua leve para mim, mas a base fica organizada do jeito que eu quero estudar.
+
+Também saí dos produtos de exemplo e coloquei produtos reais que fazem parte da minha rotina. Os preços abaixo foram coletados em 19/12/2026.
+
+1. Kit Lola para cabelos ondulados por R$ 109,90 na Pague Menos. Ele dura cerca de 4 meses para mim, então sai por mais ou menos R$ 27,48 por mês.
+2. Darrow Actine por R$ 29,59 na Pacheco. Dura cerca de 2 meses, ou seja, uns R$ 14,80 por mês.
+3. Cicaplast por R$ 78,99 na Pague Menos. Dura cerca de 2 meses e fica em torno de R$ 39,50 por mês.
+4. Principia PS-01 por R$ 49,90 na Nissei. Dura cerca de um mês e meio, o que dá uns R$ 33,27 por mês.
+
+Olhar o custo por mês mudou um pouco a minha leitura dos preços. O kit da Lola é o mais caro na prateleira, mas como dura bastante, ele não é o mais pesado no mês. Quem pesa mais é o Cicaplast, mesmo custando menos na hora da compra. E o Darrow Actine, que já parecia barato, continua sendo o mais tranquilo para o bolso quando eu faço essa conta.
+
 ## A ideia
 
 Toda vez que eu vou comprar um produto de beleza, acabo refazendo o mesmo caminho. Tento lembrar o que funcionou para a minha pele, comparo preços em várias lojas e fico na dúvida se vale a pena esperar uma promoção. No fim, muita coisa fica só na minha cabeça.
@@ -18,7 +31,7 @@ No perfil ficam as informações que ajudam a filtrar as escolhas. Coisas como t
 
 ### Indicações
 
-Com o perfil preenchido, o sistema sugere produtos pensando em custo-benefício. Não é só procurar o item mais barato. A graça está em cruzar o preço com o quanto aquele produto combina com o meu perfil, para eu gastar melhor e não só gastar menos.
+Com o perfil preenchido, o sistema sugere produtos pensando em custo-benefício. Não é só procurar o item mais barato. A graça está em cruzar o preço com o quanto aquele produto combina com o meu perfil e com o tempo que ele dura, para eu gastar melhor e não só gastar menos.
 
 ### Acompanhar preços
 
@@ -26,25 +39,27 @@ Quando encontro algo que quero, coloco o produto em acompanhamento. Assim eu con
 
 ## Estrutura no Databricks
 
-Estou organizando os dados em tabelas no Databricks, separando bem o que é perfil, o que é catálogo e o que é histórico de preço. Hoje a estrutura pensada é esta:
+Estou organizando os dados em tabelas no Databricks, separando bem o que é perfil, o que é catálogo e o que é histórico de preço. Hoje o projeto trabalha com estas tabelas:
 
 1. `perfil_cliente` guarda as informações do meu perfil e das minhas preferências.
 2. `produtos` reúne os produtos cadastrados, com nome, marca, categoria e as características que importam na hora de indicar.
 3. `precos` guarda o histórico de preços, com a loja, o valor encontrado e a data da coleta.
 4. `acompanhando` lista os produtos que estou monitorando, junto com o preço que eu gostaria de pagar.
 
-Separar as tabelas assim facilita tanto a consulta no app quanto as análises que quero fazer depois, como entender em quais épocas do ano certos produtos ficam mais baratos.
+Separar as tabelas assim facilita tanto a consulta no app quanto as análises que quero fazer depois, como comparar o custo por mês de cada produto da minha rotina.
 
 ## Arquivos
 
 1. `app.py` é o código do aplicativo, onde ficam as telas de perfil, indicações e acompanhamento.
 2. `app.yaml` traz a configuração para publicar o app no Databricks.
-3. `requirements.txt` lista as dependências em Python que o projeto usa.
+3. `dados-reais.sql` tem o cadastro dos produtos reais e dos preços que coletei.
+4. `coleta-precos.py` é o começo da coleta de preços que eu quero automatizar.
+5. `requirements.txt` lista as dependências em Python que o projeto usa.
 
 ## Próximos passos
 
-O próximo passo é automatizar a coleta de preços. Hoje esse registro ainda depende de mim, e a ideia é que os valores sejam atualizados com frequência para o histórico ficar confiável de verdade.
+O próximo passo é deixar a coleta de preços rodando todo dia, com um job diário no Databricks. Hoje esse registro ainda depende de mim, e a ideia é que o histórico se forme sozinho, um pouquinho a cada dia.
 
-Depois disso, quero testar um agente que me ajude no acompanhamento. Algo que observe os produtos da minha lista, perceba quando o preço cai e me avise na hora certa, sem eu precisar ficar conferindo loja por loja. Também quero que ele ajude a comparar opções parecidas e explique, em linguagem simples, por que uma indicação vale mais a pena que outra.
+Depois disso, quero criar a Luma, uma agente para me ajudar no acompanhamento. A ideia é que ela observe os produtos da minha lista, perceba quando algum preço cair e me avise na hora certa, sem eu precisar ficar conferindo loja por loja.
 
-É um projeto em andamento, feito com calma e por curiosidade. Conforme eu for aprendendo, vou atualizando este repositório.
+É um projeto em andamento, feito com calma e por curiosidade. Conforme eu for aprendendo, vou atualizando por aqui.
