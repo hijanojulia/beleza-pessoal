@@ -8,6 +8,8 @@ Este repositório também é um estudo meu em Databricks. Estou usando o projeto
 
 O protótipo visual já foi aprovado e eu gostei do caminho que ele tomou. Entre as opções que eu estava avaliando, escolhi ficar com uma frente bonita e gostosa de usar, com o Databricks cuidando da parte de dados por trás. Assim a experiência continua leve para mim, mas a base fica organizada do jeito que eu quero estudar.
 
+Agora esse front end é meu mesmo e mora na pasta `site/`, do jeitinho que eu quero usar. O Databricks continua alimentando os dados por trás. O próximo passo é automatizar a coleta de preços para ela rodar todo dia.
+
 Também saí dos produtos de exemplo e coloquei produtos reais que fazem parte da minha rotina. Os preços abaixo foram coletados em 19/12/2026.
 
 1. Kit Lola para cabelos ondulados por R$ 109,90 na Pague Menos. Ele dura cerca de 4 meses para mim, então sai por mais ou menos R$ 27,48 por mês.
@@ -55,11 +57,8 @@ Separar as tabelas assim facilita tanto a consulta no app quanto as análises qu
 3. `dados-reais.sql` tem o cadastro dos produtos reais e dos preços que coletei.
 4. `coleta-precos.py` é o começo da coleta de preços que eu quero automatizar.
 5. `requirements.txt` lista as dependências em Python que o projeto usa.
+6. `site/` guarda o site que eu fiz, com a página, o estilo e o comportamento dela.
 
 ## Próximos passos
 
 O próximo passo é deixar a coleta de preços rodando todo dia, com um job diário no Databricks. Hoje esse registro ainda depende de mim, e a ideia é que o histórico se forme sozinho, um pouquinho a cada dia.
-
-Depois disso, quero criar a Luma, uma agente para me ajudar no acompanhamento. A ideia é que ela observe os produtos da minha lista, perceba quando algum preço cair e me avise na hora certa, sem eu precisar ficar conferindo loja por loja.
-
-É um projeto em andamento, feito com calma e por curiosidade. Conforme eu for aprendendo, vou atualizando por aqui.
