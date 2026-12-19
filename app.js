@@ -51,7 +51,7 @@ const LUMA_SVG=`<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d=
 function montarMarca(){
   document.querySelectorAll(".logo").forEach(el=>{el.innerHTML=`<span class="logo-mark">${LOGO_SVG}</span><span class="logo-name">Beleza Pessoal</span>`;});
   document.querySelectorAll(".google-mark").forEach(el=>{el.innerHTML=GOOGLE_SVG;});
-  document.querySelectorAll(".luma-avatar").forEach(el=>{el.innerHTML=LUMA_SVG;});
+  document.querySelectorAll(".luma-avatar").forEach(el=>{el.innerHTML='<img src="luma.webp" alt="Luma" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px">';});
 }
 
 /* navegação */
