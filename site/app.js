@@ -1,4 +1,4 @@
-/* Beleza Pessoal — versão de teste no navegador.
+/* Lumma - Sua assistente de beleza, versão de teste no navegador.
    Conta, perfil e acompanhamentos ficam só no localStorage deste navegador.
    Nenhuma senha é enviada ou guardada. Próximo passo: ligar no Databricks. */
 const produtos=[
@@ -91,9 +91,9 @@ const LOGO_SVG=`<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d=
 const GOOGLE_SVG=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>`;
 const LUMA_SVG=`<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 25c-5.5 0-9-2.7-9-6.7 0-2.4 1.4-4.2 3.5-4.5-.3-2.3 1.4-4 3.5-3.5 1.1-2.1 4.1-2 5 0 2.2-.5 4 1.2 3.6 3.5 2 .3 3.4 2.1 3.4 4.5 0 4-3.8 6.7-10 6.7Z" fill="currentColor" opacity=".18"/><path d="M16 25c-5.5 0-9-2.7-9-6.7 0-2.4 1.4-4.2 3.5-4.5-.3-2.3 1.4-4 3.5-3.5 1.1-2.1 4.1-2 5 0 2.2-.5 4 1.2 3.6 3.5 2 .3 3.4 2.1 3.4 4.5 0 4-3.8 6.7-10 6.7Z" stroke="currentColor" stroke-width="1.4"/><path d="M12 8 13 4l3 1.5L17.5 3 19 5.5 22 4l.7 4" stroke="oklch(0.69 0.095 79)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function montarMarca(){
-  document.querySelectorAll(".logo").forEach(el=>{el.innerHTML=`<span class="logo-mark">${LOGO_SVG}</span><span class="logo-name">Beleza Pessoal</span>`;});
+  document.querySelectorAll(".logo").forEach(el=>{el.innerHTML=`<span class="logo-mark">${LOGO_SVG}</span><span class="logo-name">Lumma</span>`;});
   document.querySelectorAll(".google-mark").forEach(el=>{el.innerHTML=GOOGLE_SVG;});
-  document.querySelectorAll(".luma-avatar").forEach(el=>{el.innerHTML='<img src="luma.webp" alt="Luma" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px">';});
+  document.querySelectorAll(".luma-avatar").forEach(el=>{el.innerHTML='<img src="luma.webp" alt="Lumma" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px">';});
 }
 
 /* navegação */
@@ -364,18 +364,18 @@ function removerAcompanhamento(id){
   renderAcompanhamentos();
 }
 
-/* Luma */
+/* Lumma */
 function iniciarChat(){
   if(chatIniciado)return;
   chatIniciado=true;
   const nome=perfil&&perfil.nome?perfil.nome:(usuario?usuario.nome:"");
-  addMsg("luma",`Oi${nome?", "+esc(nome):""}! Eu sou a Luma, sua assistente de beleza. Posso indicar produtos pelo seu perfil, comparar custo por mês e olhar seus acompanhamentos. O que você quer cuidar hoje?`);
+  addMsg("luma",`Oi${nome?", "+esc(nome):""}! Eu sou a Lumma, sua assistente de beleza. Posso indicar produtos pelo seu perfil, comparar custo por mês e olhar seus acompanhamentos. O que você quer cuidar hoje?`);
 }
 function addMsg(who,html){
   const chat=document.getElementById("chat");
   const div=document.createElement("div");
   div.className="msg "+who;
-  div.innerHTML=(who==="luma"?`<span class="msg-avatar"><img src="luma.webp" alt="Luma" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px"></span>`:"")+`<div class="msg-bubble">${html}</div>`;
+  div.innerHTML=(who==="luma"?`<span class="msg-avatar"><img src="luma.webp" alt="Lumma" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px"></span>`:"")+`<div class="msg-bubble">${html}</div>`;
   chat.appendChild(div);
   chat.scrollTop=chat.scrollHeight;
 }
