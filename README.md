@@ -17,4 +17,4 @@ A cliente responde perguntas sobre pele, cabelo, queixas, orçamento e marcas. O
 
 ## Segurança
 
-Veja SECURITY.md.
+Veja [SECURITY.md](SECURITY.md).
