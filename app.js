@@ -3,7 +3,7 @@
    Nenhuma senha é enviada ou guardada.
    Quando eu publicar meu backend seguro, coloco a URL dele aqui.
    Enquanto estiver vazio, Minha rotina e o chat usam a versão local. */
-const LUMMA_API_URL="";
+const LUMMA_API_URL="https://lumma-api.hijanojulia701.workers.dev";
 const produtos=[
 {id:"darrow01",foto:"https://drogariaspacheco.vteximg.com.br/arquivos/ids/2569195-500-500/702773---sabonete-em-barra-facial-darrow-pele-acneica-70g-1.jpg?v=639240540765730000",nome:"Sabonete Darrow Actine antiacne 70g",marca:"Darrow",loja:"Drogarias Pacheco",link:"https://www.drogariaspacheco.com.br/sabonete-em-barra-facial-darrow-pele-acneica-70g/p?idsku=702773&utm_source=facebook&utm_medium=ads",emoji:"🧼",preco:29.59,menor:29.59,anterior:42.99,meses:2,nota:4.7,avaliacoes:932,indicacao:"Acne",vegano:false,categoria:"Skincare",descricao:"Limpeza facial para pele acneica, com ótimo rendimento no dia a dia.",historico:[42.99,36.90,32.90,29.59]},
 {id:"cicaplast01",foto:"https://paguemenos.vteximg.com.br/arquivos/ids/826961/7908615000244---La-Roche-Posay-Cicaplast-Baume-Multirreparador-B5-Plus-40-ml---1.jpg?v=638469859457430000",nome:"Cicaplast Baume B5+ 40ml",marca:"La Roche-Posay",loja:"Pague Menos",link:"https://bula.com.br/pague-menos/p/cicaplast-baume-b5-la-roche-posay-creme-multirreparador-calmante-40ml-7908615000244",emoji:"🫙",preco:78.99,menor:78.99,anterior:84.90,meses:2,nota:4.9,avaliacoes:2103,indicacao:"Ressecamento",vegano:false,categoria:"Skincare",descricao:"Bálsamo reparador calmante para pele sensibilizada e ressecada.",historico:[84.90,82.90,80.90,78.99]},
