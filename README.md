@@ -62,3 +62,8 @@ Separar as tabelas assim facilita tanto a consulta no app quanto as análises qu
 ## Próximos passos
 
 O próximo passo é deixar a coleta de preços rodando todo dia, com um job diário no Databricks. Hoje esse registro ainda depende de mim, e a ideia é que o histórico se forme sozinho, um pouquinho a cada dia.
+
+## Segurança
+
+Se você encontrar algum problema de segurança por aqui, dá uma olhada no [SECURITY.md](SECURITY.md). Lá eu explico como me avisar de um jeito reservado, sem expor detalhes em público antes da hora.
+
