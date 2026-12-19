@@ -297,7 +297,7 @@ function trackCard(a,p){
         <div class="history"><p>Histórico de preço</p><div class="history-bars">${bars}</div><div class="history-labels">${labels}</div></div>
         <div class="target-row">
           <div class="target-field"><label for="target-${p.id}">Meu preço-alvo</label>
-          <div class="target-input"><span>R$</span><input id="target-${p.id}" inputmode="decimal" value="${String(a.targetPrice).replace(".",",")}"></div></div>
+          <div class="target-input"><span>R$</span><input id="target-${p.id}" inputmode="decimal" value="${a.targetPrice}"></div></div>
           <button class="btn-primary" style="height:2.75rem;border-radius:.75rem" onclick="salvarMeta('${p.id}')">✓ Salvar meta</button>
         </div>
         <div class="track-actions"><a class="btn-store" style="padding-inline:1.2rem" href="${p.link}" target="_blank" rel="noopener noreferrer">Ver na loja ↗</a></div>

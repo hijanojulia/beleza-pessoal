@@ -363,3 +363,95 @@ p{margin:0}
 .luma-form input:focus{border-color:var(--ring);box-shadow:0 0 0 3px oklch(0.66 0.14 350 / 25%)}
 
 .melhorias{max-width:1200px;margin:auto;padding:48px 32px}.melhorias h2{font-size:44px}
+/* ===== ajuste fino prints Lovable 19/12 ===== */
+.logo-mark{border-radius:50%}
+.home-header{height:5.5rem}
+.hero{display:block;max-width:62rem;text-align:center;padding-top:2.5rem;padding-bottom:6rem}
+.hero-copy{text-align:center!important}
+.hero h1{font-size:4rem}
+@media(min-width:640px){.hero h1{font-size:5.6rem}}
+@media(min-width:1024px){.hero h1{font-size:6.2rem}}
+.hero-text{margin-inline:auto;font-size:1.18rem;line-height:1.65}
+.hero-cta{flex-direction:row;justify-content:center!important;flex-wrap:wrap}
+.hero-cta .btn-lg{width:auto;min-width:15.5rem}
+.hero-selos{justify-content:center!important}
+.lojas-mini{text-align:center}
+.hero-visual{max-width:52rem;margin:3.5rem auto 0}
+.hero-card{aspect-ratio:4/3;border-radius:2.5rem}
+.hero-card img{width:100%;height:100%;object-fit:cover;display:block}
+.float-left{left:-2.2rem;bottom:-1.4rem;border-radius:1.6rem;padding:1.1rem 1.4rem}
+.float-right{right:-2.2rem;top:1.6rem;border-radius:1.4rem;padding:1rem 1.3rem}
+@media(max-width:760px){.float-left{left:.4rem}.float-right{right:.4rem}.hero h1{font-size:3.7rem}}
+.steps-grid{gap:1.4rem}
+.step-card{border-radius:2rem;padding:2rem}
+.auth-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.auth-photo-art{display:none}
+.auth-photo::after{background:linear-gradient(180deg,transparent 45%,oklch(0.61 0.16 350 / 18%))}
+.auth-shell{border-radius:2.2rem}
+.auth-form h1{font-size:2.7rem}
+.field input{border-radius:999px;height:3.25rem;padding-inline:1.3rem}
+.btn-social{height:3.25rem}
+.page-heading .eyebrow{letter-spacing:.22em}
+.page-heading h1{font-size:3.4rem;line-height:1.02;letter-spacing:-.025em}
+@media(min-width:640px){.page-heading h1{font-size:4.3rem}}
+.page-heading>p:last-child{font-size:1.08rem;max-width:46rem}
+.summary-row{grid-template-columns:1fr!important;gap:.9rem}
+.summary-card{border-radius:2rem;padding:1.4rem 1.6rem}
+.summary-icon{width:3rem;height:3rem;font-size:1.25rem}
+.summary-budget strong{font-size:1.9rem}
+.chip{padding:.55rem 1rem;font-size:.9rem}
+.summary-row .btn-outline{width:100%;justify-content:center;height:3.4rem;border-radius:1.2rem;background:oklch(0.982 0.012 350);font-size:1rem}
+.filter-pills{border:1px solid var(--border);padding:.35rem}
+.filter-pills button{padding:.65rem 1.35rem;font-size:1rem}
+.count-note{font-size:.9rem}
+.product-card{border-radius:2rem}
+.product-photo{background:linear-gradient(160deg,#f7d9e4,#efb9cf)}
+.product-body{padding:1.5rem}
+.product-brand{letter-spacing:.16em}
+.product-body h2{font-size:2rem;line-height:1.12;min-height:auto}
+.rating{font-size:.92rem;margin-top:.9rem}
+.product-desc{font-size:1rem;line-height:1.6}
+.price-grid{background:#fff0f6;border-radius:1.3rem;padding:1.1rem 1.25rem}
+.price-grid .lbl{font-size:.72rem;letter-spacing:.08em}
+.price-grid .val{font-size:1.55rem}
+.price-grid .sub{font-size:.82rem}
+.reason{border-radius:1.3rem;padding:1rem 1.15rem}
+.reason p{font-size:.95rem;line-height:1.6}
+.btn-track{height:3.4rem;font-size:1rem;border-radius:999px}
+.btn-track.tracked{background:#fde8f1;color:#c98aa6}
+.track-summary{gap:1rem}
+.summary-box,.summary-alert{border-radius:1.8rem;padding:1.5rem;min-height:8.5rem}
+.summary-box strong{font-size:2.8rem;margin-top:.8rem}
+.summary-box p{font-size:.95rem}
+.summary-alert p{font-size:1rem;line-height:1.6}
+.summary-alert span{font-size:1.5rem;color:var(--gold)}
+.track-card{border-radius:2rem}
+.track-banner{padding:.85rem 1.5rem;font-size:1rem}
+.track-in{padding:1.6rem}
+@media(min-width:640px){.track-in{grid-template-columns:170px 1fr}}
+.track-photo{width:170px;border-radius:1.6rem;background:linear-gradient(160deg,#f7d9e4,#efb9cf)}
+.track-head .brand{letter-spacing:.16em}
+.track-head h2{font-size:2rem;line-height:1.12}
+.price-box{background:#fff0f6;border-radius:1.2rem;padding:1rem}
+.price-box p{font-size:.85rem}
+.price-box strong{font-size:1.05rem}
+.price-box strong.primary{font-size:1.45rem}
+.target-row{background:#fff0f6;border-radius:1.4rem;padding:1.2rem}
+.target-field label{font-size:.95rem;color:var(--foreground)}
+.target-input input{height:3.3rem;border-radius:1rem;font-size:1.05rem}
+.target-row .btn-primary{height:3.3rem!important;border-radius:1rem!important;padding-inline:1.8rem}
+.history{opacity:.92}
+.progress-label{font-size:.92rem}
+.perfil-card{border-radius:2.2rem}
+.step-title h2{font-size:2.7rem}
+.name-field input{border-radius:999px;height:3.5rem;padding-inline:1.4rem}
+.mobile-nav button{font-size:.62rem;letter-spacing:-.01em}
+.melhorias{max-width:72rem;margin-inline:auto;padding:4.5rem 1.25rem}
+.melhorias .selo{text-align:center;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--primary)}
+.melhorias h2{text-align:center;font-size:3rem;margin:.6rem 0 2.5rem}
+.melhorias .grade{display:grid;gap:1.25rem}
+@media(min-width:768px){.melhorias .grade{grid-template-columns:repeat(2,1fr)}}
+.melhorias .card{border:1px solid var(--border);border-radius:1.75rem;background:var(--card);box-shadow:var(--shadow-soft);padding:1.75rem}
+.melhorias .card h3{font-size:1.55rem;margin-bottom:.6rem}
+.melhorias .card p{color:var(--muted-foreground);line-height:1.65;font-size:.95rem}
+
