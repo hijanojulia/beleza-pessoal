@@ -7,7 +7,7 @@
 
 const ALLOWED_ORIGIN = "https://hijanojulia.github.io";
 const MAX_BODY_BYTES = 64 * 1024;
-const MAX_PRODUCTS = 50;
+const MAX_PRODUCTS = 12;
 const MAX_QUESTION_CHARS = 1000;
 
 // Limite básico em memória, por IP e por instância do Worker.
@@ -348,7 +348,7 @@ export default {
       const body = await readJsonBody(request);
       const prompt = buildPrompt(url.pathname, body);
       const texto = await callGemini(env, prompt);
-      return jsonResponse(request, { ok: true, fonte: "gemini", texto });
+      return jsonResponse(request, { ok: true, fonte: "gemini", texto, rotina: texto, resposta: texto });
     } catch (error) {
       return jsonResponse(
         request,
