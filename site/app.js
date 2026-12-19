@@ -391,23 +391,29 @@ function produtoParaLumma(p){
   };
 }
 function dadosParaLumma(limite){
-  const lista=recomendados().slice(0,limite||24);
+  const lista=recomendados().slice(0,Math.min(limite||12,12));
   const ids=new Set(lista.map(p=>p.id));
   acompanhando.forEach(a=>{
     const p=produtos.find(x=>x.id===a.id);
     if(p&&!ids.has(p.id)){lista.push(p);ids.add(p.id);}
   });
-  return {perfil:perfilParaLumma(),produtos:lista.map(produtoParaLumma),acompanhando:acompanhando};
+  return {perfil:perfilParaLumma(),produtos:lista.slice(0,12).map(produtoParaLumma),acompanhando:acompanhando};
 }
 async function chamarLumma(rota,dados){
-  const resposta=await fetch(LUMMA_API_URL.replace(/\/$/,"")+rota,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(dados)
-  });
-  const json=await resposta.json().catch(()=>null);
-  if(!resposta.ok||!json||!json.texto)throw new Error((json&&json.erro)||"A Lumma não respondeu agora.");
-  return json.texto;
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),90000);
+  try{
+    const resposta=await fetch(LUMMA_API_URL.replace(/\/$/,"")+rota,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(dados),
+      signal:ctrl.signal
+    });
+    const json=await resposta.json().catch(()=>null);
+    const texto=json&&(json.texto||json.rotina||json.resposta||json.mensagem||(json.dados&&(json.dados.texto||json.dados.rotina)));
+    if(!resposta.ok||!texto)throw new Error((json&&(json.erro||json.error))||"A Lumma não respondeu agora.");
+    return typeof texto==="string"?texto:JSON.stringify(texto);
+  }finally{clearTimeout(timer);}
 }
 function renderTextoSeguro(texto){
   const linhas=String(texto||"").split(/\n/);
@@ -512,7 +518,7 @@ async function gerarRotina(){
     return;
   }
   try{
-    const texto=await chamarLumma("/rotina",dadosParaLumma(24));
+    const texto=await chamarLumma("/rotina",dadosParaLumma(12));
     el.innerHTML=`<div class="card-dream" style="padding:1.5rem">${renderTextoSeguro(texto)}</div>`;
   }catch(e){
     el.innerHTML=rotinaLocalHtml("Não consegui falar com a inteligência da Lumma agora, então montei sua rotina local para você não ficar esperando.");
@@ -541,7 +547,7 @@ async function responderLuma(q){
   addMsg("user",esc(q));
   const pensando=addMsg("luma","Estou pensando com seu perfil e seus produtos...");
   try{
-    const dados=dadosParaLumma(24);dados.pergunta=q;
+    const dados=dadosParaLumma(12);dados.pergunta=q;dados.mensagem=q;
     const texto=await chamarLumma("/chat",dados);
     if(pensando)pensando.remove();
     addMsg("luma",renderTextoSeguro(texto));
@@ -555,6 +561,10 @@ function responderLumaLocal(q,jaMostrouPergunta){
   const texto=norm(q);
   let lista=recomendados();
   let intro="Para o seu perfil, minha indicação é";
+  if(texto.includes("rotina")||texto.includes("skincare")){
+    addMsg("luma","Montei uma rotina para você com seu perfil. Toque em <strong>Rotina</strong> aqui embaixo para ver manhã e noite completas, ou olha esse resumo:<br><br>"+rotinaLocalHtml("").replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,900)+"...");
+    return;
+  }
   if(texto.includes("acompanhando")||texto.includes("acompanhamento")||texto.includes("favorito")){
     if(!acompanhando.length){addMsg("luma","Você ainda não está acompanhando nenhum produto. Nas suas indicações, toque em <strong>Acompanhar preço</strong> que eu fico de olho e te aviso quando cair.");return;}
     const linhas=acompanhando.map(a=>{const p=produtos.find(x=>x.id===a.id);return p?`<strong>${esc(p.nome)}</strong> na ${esc(p.loja)}: ${formatPrice(p.preco)} hoje, menor preço ${formatPrice(p.menor)}, sua meta ${formatPrice(a.targetPrice)}${p.preco<=a.targetPrice?" — meta alcançada, bom momento!":""}. <a href="${p.link}" target="_blank" rel="noopener noreferrer">Ver na loja</a>`:"";}).filter(Boolean);
