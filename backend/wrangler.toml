@@ -1,0 +1,11 @@
+name = "lumma-api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Eu posso trocar o modelo aqui sem mexer no código do Worker.
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# A chave NÃO fica neste arquivo.
+# Eu configuro a chave como segredo com:
+# npx wrangler secret put GEMINI_API_KEY
