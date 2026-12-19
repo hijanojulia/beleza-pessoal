@@ -1,24 +1,26 @@
 # Beleza Pessoal
 
-Sistema de beleza pessoal com perfil, indicações por custo-benefício e acompanhamento de preço. Estudo pessoal em Databricks.
+Eu fiz esse sistema para recomendar beleza por custo-benefício, do meu jeitinho. É um estudo pessoal meu em dados, com Databricks por trás.
 
 Site: https://hijanojulia.github.io/beleza-pessoal/
 
 ## Como funciona
 
-A cliente responde perguntas sobre pele, cabelo, queixas, orçamento e marcas. O sistema monta o perfil, indica produtos pelo custo por mês de uso e permite acompanhar preço com histórico coletado automaticamente no Databricks.
+Você responde perguntas sobre sua pele, seu cabelo, suas queixas, seu orçamento e suas marcas. Eu monto seu perfil a partir disso, indico produtos pelo custo por mês de uso e deixo você acompanhar o preço, com histórico coletado automaticamente no Databricks.
+
+Comecei com 50 produtos acompanhados, coletados 2x por dia. Quero chegar a cerca de 50 por loja, mas preferi começar com um número que eu consigo manter de verdade, sem inventar preço de loja que bloqueia a coleta.
 
 ## Melhorias em breve
 
-- Inclusão de mais produtos acompanhados, rumo a cerca de 50 por loja, com coleta automática 2x por dia e histórico de preços.
-- Seção de rotina de uso personalizada com os produtos adquiridos, manhã e noite, a partir do perfil.
-- Acompanhamento da evolução da pele e do cabelo, por exemplo melhorou a acne, o frizz e as manchas, para ajustar a rotina.
-- Aprimoramento da assistente de beleza Luma, respondendo com perfil, indicações e acompanhamentos.
+- Vou incluir mais produtos acompanhados, rumo a cerca de 50 por loja, com coleta automática 2x por dia e histórico de preços.
+- Quero criar uma seção de rotina de uso personalizada com os produtos que você comprou, manhã e noite, a partir do seu perfil.
+- Quero acompanhar a evolução da sua pele e do seu cabelo, por exemplo se melhorou a acne, o frizz e as manchas, para ajustar sua rotina.
+- Vou aprimorar minha assistente Luma para ela responder com seu perfil, suas indicações e seus acompanhamentos.
 
-## Decisões do projeto
+## Decisões que eu tomei
 
-Por que 50 produtos inicialmente, por que o site ainda não está conectado ao Databricks e como a Luma foi criada: veja [DECISOES.md](DECISOES.md).
+Por que comecei com 50 produtos, por que ainda não conectei o site ao Databricks e como eu criei a Luma: eu contei tudo em [DECISOES.md](DECISOES.md).
 
 ## Segurança
 
-Veja [SECURITY.md](SECURITY.md).
+Eu penso em segurança desde o começo, porque beleza é pessoal e dado pessoal merece respeito. Contei como eu cuido disso em [SECURITY.md](SECURITY.md).
