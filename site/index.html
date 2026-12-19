@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beleza Pessoal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>👑 Beleza Pessoal</strong>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#perfil">Perfil</a>
+    <a href="#indicacoes">Indicações</a>
+    <a href="#acompanhamentos">Acompanhamentos</a>
+    <a href="#luma">Assistente</a>
+  </nav>
+</header>
+<main>
+  <section id="inicio">
+    <h1>Beleza que combina <em>com você</em>, sem gastar à toa</h1>
+    <p>Conte como é sua pele, seu cabelo e quanto cabe no seu bolso. A gente indica produtos pelo seu perfil, mostra o custo real por mês de uso e acompanha o preço até ele cair.</p>
+    <a class="botao" href="#perfil">Criar meu perfil</a>
+    <a class="botao claro" href="#indicacoes">Ver indicações</a>
+  </section>
+  <section id="perfil">
+    <h2>Seu perfil</h2>
+    <form id="form-perfil">
+      <label>Seu nome <input name="nome" required></label>
+      <label>Tipo de pele
+        <select name="tipo_pele"><option>Oleosa</option><option>Mista</option><option>Seca</option><option>Sensível</option><option>Normal</option></select>
+      </label>
+      <label>Tipo de cabelo
+        <select name="tipo_cabelo"><option>Ondulado</option><option>Liso</option><option>Cacheado</option><option>Crespo</option></select>
+      </label>
+      <label>Principais queixas <input name="queixas" placeholder="acne, frizz, manchas"></label>
+      <label>Orçamento mensal <input name="orcamento" type="number" value="150"></label>
+      <label>Marcas que ama <input name="marcas_ama"></label>
+      <label>Marcas que evita <input name="marcas_evita"></label>
+      <label><input type="checkbox" name="vegano"> Prefiro produtos veganos</label>
+      <button type="submit">Salvar perfil e ver indicações</button>
+    </form>
+  </section>
+  <section id="indicacoes"><h2>Indicações para você</h2><div id="lista-produtos"></div></section>
+  <section id="acompanhamentos"><h2>Meus acompanhamentos</h2><div id="lista-acompanhamentos"></div></section>
+  <section id="luma">
+    <h2>Assistente Luma</h2>
+    <div id="chat"></div>
+    <form id="form-luma"><input name="pergunta" placeholder="Pergunte sobre seus produtos"><button>Enviar</button></form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
