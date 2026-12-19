@@ -1,55 +1,64 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beleza Pessoal</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beleza Pessoal</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header>
-  <strong>👑 Beleza Pessoal</strong>
-  <nav>
-    <a href="#inicio">Início</a>
-    <a href="#perfil">Perfil</a>
-    <a href="#indicacoes">Indicações</a>
-    <a href="#acompanhamentos">Acompanhamentos</a>
-    <a href="#luma">Assistente</a>
-  </nav>
-</header>
+<header><a class="logo" href="#" onclick="show('inicio')">👑 Beleza Pessoal</a>
+<nav id="nav">
+<button data-tela="inicio" onclick="show('inicio')">Início</button>
+<button data-tela="perfil" onclick="show('perfil')">Perfil</button>
+<button data-tela="indicacoes" onclick="show('indicacoes')">Indicações</button>
+<button data-tela="acompanhamentos" onclick="show('acompanhamentos')">Acompanhamentos</button>
+<button data-tela="luma" onclick="show('luma')">Assistente</button>
+</nav>
+<div id="auth-area"></div></header>
 <main>
-  <section id="inicio">
-    <h1>Beleza que combina <em>com você</em>, sem gastar à toa</h1>
-    <p>Conte como é sua pele, seu cabelo e quanto cabe no seu bolso. A gente indica produtos pelo seu perfil, mostra o custo real por mês de uso e acompanha o preço até ele cair.</p>
-    <a class="botao" href="#perfil">Criar meu perfil</a>
-    <a class="botao claro" href="#indicacoes">Ver indicações</a>
-  </section>
-  <section id="perfil">
-    <h2>Seu perfil</h2>
-    <form id="form-perfil">
-      <label>Seu nome <input name="nome" required></label>
-      <label>Tipo de pele
-        <select name="tipo_pele"><option>Oleosa</option><option>Mista</option><option>Seca</option><option>Sensível</option><option>Normal</option></select>
-      </label>
-      <label>Tipo de cabelo
-        <select name="tipo_cabelo"><option>Ondulado</option><option>Liso</option><option>Cacheado</option><option>Crespo</option></select>
-      </label>
-      <label>Principais queixas <input name="queixas" placeholder="acne, frizz, manchas"></label>
-      <label>Orçamento mensal <input name="orcamento" type="number" value="150"></label>
-      <label>Marcas que ama <input name="marcas_ama"></label>
-      <label>Marcas que evita <input name="marcas_evita"></label>
-      <label><input type="checkbox" name="vegano"> Prefiro produtos veganos</label>
-      <button type="submit">Salvar perfil e ver indicações</button>
-    </form>
-  </section>
-  <section id="indicacoes"><h2>Indicações para você</h2><div id="lista-produtos"></div></section>
-  <section id="acompanhamentos"><h2>Meus acompanhamentos</h2><div id="lista-acompanhamentos"></div></section>
-  <section id="luma">
-    <h2>Assistente Luma</h2>
-    <div id="chat"></div>
-    <form id="form-luma"><input name="pergunta" placeholder="Pergunte sobre seus produtos"><button>Enviar</button></form>
-  </section>
-</main>
-<script src="app.js"></script>
-</body>
-</html>
+<section class="tela" id="tela-inicio">
+<div class="hero"><div>
+<span class="selo">✦ Sua rotina, do seu jeitinho</span>
+<h1>Beleza que combina <em>com você</em>, sem gastar à toa</h1>
+<p>Conte como é sua pele, seu cabelo e quanto cabe no seu bolso. A gente indica produtos pelo seu perfil, mostra o custo real por mês de uso e acompanha o preço até ele cair.</p>
+<button class="primario" onclick="show('cadastro')">Criar meu perfil →</button>
+<button class="claro" onclick="show('login')">Já tenho conta</button>
+</div><div class="espelho"><div class="coroa">👑</div><div class="oval"></div><div class="prateleira"><span>🧴</span><span>🫙</span><span>🧴</span><span>🫙</span></div>
+<div class="flutuante esquerda">● Preço caiu<br><small>aviso nos acompanhamentos</small></div>
+<div class="flutuante direita">★ 4,8<br><small>avaliação média</small></div></div></div>
+<div class="lojas"><p>Acompanhamos preços nestas lojas</p><div class="logos">
+<span>amazon</span><span>mercado livre</span><span>beleza na web</span><span>época cosméticos</span>
+</div></div>
+</section>
+<section class="tela" id="tela-cadastro" hidden><div class="painel">
+<h2>Criar sua conta</h2><p>Primeiro seu cadastro, depois seu perfil de beleza e suas indicações.</p>
+<form id="form-cadastro">
+<label>Nome <input name="nome" required></label>
+<label>E-mail <input name="email" type="email" required></label>
+<label>Senha <input name="senha" type="password" required minlength="6"></label>
+<button class="primario" type="submit">Criar conta e montar meu perfil</button></form>
+<p>Já tem conta? <a href="#" onclick="show('login');return false">Entrar</a></p>
+<small>Versão de teste: sua conta fica salva só neste navegador. Antes de abrir para outras pessoas, o cadastro vai para um banco seguro, sem senha no código.</small>
+</div></section>
+<section class="tela" id="tela-login" hidden><div class="painel">
+<h2>Entrar</h2>
+<form id="form-login"><label>E-mail <input name="email" type="email" required></label>
+<label>Senha <input name="senha" type="password" required></label>
+<button class="primario" type="submit">Entrar</button></form>
+<p>Ainda não tem conta? <a href="#" onclick="show('cadastro');return false">Criar conta</a></p></div></section>
+<section class="tela" id="tela-perfil" hidden><div class="painel">
+<h2>Seu perfil de beleza</h2>
+<form id="form-perfil">
+<label>Tipo de pele <select name="tipo_pele"><option>Oleosa</option><option>Mista</option><option>Seca</option><option>Sensível</option><option>Normal</option></select></label>
+<label>Tipo de cabelo <select name="tipo_cabelo"><option>Ondulado</option><option>Liso</option><option>Cacheado</option><option>Crespo</option></select></label>
+<label>Principais queixas <input name="queixas" placeholder="acne, frizz, manchas"></label>
+<label>Orçamento mensal sem culpa (R$) <input name="orcamento" type="number" value="150"></label>
+<label>Marcas que ama <input name="marcas_ama"></label>
+<label>Marcas que evita <input name="marcas_evita"></label>
+<label class="check"><input type="checkbox" name="vegano"> Prefiro produtos veganos</label>
+<button class="primario" type="submit">Salvar perfil e ver indicações</button></form></div></section>
+<section class="tela" id="tela-indicacoes" hidden>
+<h2 id="titulo-indicacoes">Indicações para você</h2><div id="lista-produtos" class="grade"></div></section>
+<section class="tela" id="tela-acompanhamentos" hidden>
+<h2>Meus acompanhamentos</h2><div id="lista-acompanhamentos" class="grade"></div></section>
+<section class="tela" id="tela-luma" hidden><div class="painel">
+<h2>Assistente Luma</h2><div id="chat"></div>
+<form id="form-luma"><input name="pergunta" placeholder="Pergunte sobre seus produtos"><button class="primario">Enviar</button></form>
+</div></section>
+</main><script src="app.js"></script></body></html>
