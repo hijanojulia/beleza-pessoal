@@ -333,7 +333,7 @@ function addMsg(who,html){
   const chat=document.getElementById("chat");
   const div=document.createElement("div");
   div.className="msg "+who;
-  div.innerHTML=(who==="luma"?`<span class="msg-avatar">${LUMA_SVG}</span>`:"")+`<div class="msg-bubble">${html}</div>`;
+  div.innerHTML=(who==="luma"?`<span class="msg-avatar"><img src="luma.webp" alt="Luma" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px"></span>`:"")+`<div class="msg-bubble">${html}</div>`;
   chat.appendChild(div);
   chat.scrollTop=chat.scrollHeight;
 }
