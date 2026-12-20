@@ -31,7 +31,8 @@ Regras obrigatórias:
 7. Oriente começar aos poucos, observar sensibilidade e seguir o rótulo do produto. Não monte uma rotina agressiva nem combine vários ativos fortes sem necessidade.
 8. Inclua o aviso de que a Lumma não substitui dermatologista, principalmente em caso de acne persistente, manchas, irritação, alergia, feridas, gravidez ou uso de medicamento.
 9. Não peça senha, e-mail, documento ou dado pessoal desnecessário.
-10. Se os dados forem insuficientes para uma rotina completa, monte a versão mais simples possível com os produtos fornecidos e diga o que falta, sem preencher lacunas com invenções.
+10. Seja concisa: no máximo 3 passos de manhã, 3 à noite e 1 de cabelo. Uma frase de motivo por produto, sem repetir preço e link em toda menção quando já citados.
+11. Se os dados forem insuficientes para uma rotina completa, monte a versão mais simples possível com os produtos fornecidos e diga o que falta, sem preencher lacunas com invenções.
 `.trim();
 
 function corsHeaders(request) {
@@ -276,7 +277,8 @@ async function callGemini(env, prompt) {
         ],
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 1400,
+          maxOutputTokens: 1000,
+          thinkingConfig: { thinkingBudget: 128 },
         },
       }),
     });
