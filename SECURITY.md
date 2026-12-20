@@ -5,6 +5,7 @@ Eu pensei esse projeto com cuidado desde o começo. Beleza é pessoal, e dado pe
 ## O que eu protejo
 
 - Nenhuma senha, token ou chave fica no código. O repositório é público, então segredo nenhum mora aqui.
+- Minha chave da Gemini fica só como segredo no meu Cloudflare Worker, que é quem chama a inteligência. Para a Gemini eu mando só perfil de beleza, produtos e acompanhamentos, nunca senha nem e-mail.
 - Eu vou ligar meu site ao Databricks por conexão segura, com a chave guardada fora do código.
 - Seu perfil, com nome, tipo de pele, cabelo, queixas, orçamento e marcas, não fica exposto no meu site.
 - Eu fiz para cada pessoa só ver o próprio perfil e os próprios acompanhamentos.
